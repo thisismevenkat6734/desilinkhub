@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta name="description" content="DesiLinkHub is an adults-only directory for discovering independent websites by language. We do not host or upload videos.">
+  <title>DesiLinkHub — Adult website directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="age-screen" id="ageScreen" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="age-card">
+      <div class="brand-mark">DL<span>H</span></div>
+      <p class="eyebrow">PLEASE CONFIRM YOUR AGE</p>
+      <h1 id="ageTitle">Adults only.<br>Browse responsibly.</h1>
+      <p class="age-copy">DesiLinkHub is intended only for adults aged 18 or over. External websites have their own content and rules.</p>
+      <div class="age-actions">
+        <button class="button button-dark" id="confirmAge">I am 18 or older</button>
+        <button class="button button-quiet" id="leaveSite">I am under 18</button>
+      </div>
+      <p class="micro">By continuing, you confirm that you are legally an adult where you live.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="DesiLinkHub home"><span class="brand-icon">D</span><span>desi<span class="brand-light">link</span>hub</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#languages">Explore languages</a>
+      <a href="#about">About</a>
+      <a href="#standards">Our standards</a>
+    </nav>
+    <a class="header-note" href="#standards">18+ directory <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> AN INDEPENDENT WEBSITE DIRECTORY</p>
+        <h1>Find your corner<br>of the <em>internet.</em></h1>
+        <p class="hero-intro">A language-first directory of independent, adults-only websites. Browse by the language you know. Visit external sites directly.</p>
+        <a href="#languages" class="button button-dark hero-button">Explore the directory <span>↓</span></a>
+        <p class="hero-footnote">We do not host, upload, or stream videos.</p>
+      </div>
+      <div class="hero-art" aria-label="Abstract editorial illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div><div class="art-disc"></div>
+        <div class="art-tag tag-top">DESI · GLOBAL</div><div class="art-tag tag-bottom">LINKS, NOT MEDIA</div>
+        <span class="art-star star-one">✳</span><span class="art-star star-two">✳</span>
+      </div>
+    </section>
+
+    <section class="directory-section" id="languages">
+      <div class="section-heading">
+        <div><p class="eyebrow">BROWSE YOUR WAY</p><h2>Choose a language.</h2></div>
+        <p class="section-aside">A directory built around language<br>and discovery, not endless scrolling.</p>
+      </div>
+      <div class="directory-tools">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search languages or sites…" autocomplete="off"><kbd>/</kbd></label>
+        <div class="filter-wrap"><span class="filter-label">SHOW</span><select id="statusFilter" aria-label="Filter site status"><option value="all">All listings</option><option value="listed">Verified listings</option></select></div>
+      </div>
+      <div class="language-grid" id="languageGrid">
+        <a class="language-card" href="#lang-telugu" data-language="Telugu"><span class="lang-number">01</span><span class="lang-name">Telugu</span><span class="lang-native">తెలుగు</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-hindi" data-language="Hindi"><span class="lang-number">02</span><span class="lang-name">Hindi</span><span class="lang-native">हिन्दी</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-tamil" data-language="Tamil"><span class="lang-number">03</span><span class="lang-name">Tamil</span><span class="lang-native">தமிழ்</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-kannada" data-language="Kannada"><span class="lang-number">04</span><span class="lang-name">Kannada</span><span class="lang-native">ಕನ್ನಡ</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-malayalam" data-language="Malayalam"><span class="lang-number">05</span><span class="lang-name">Malayalam</span><span class="lang-native">മലയാളം</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-marathi" data-language="Marathi"><span class="lang-number">06</span><span class="lang-name">Marathi</span><span class="lang-native">मराठी</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-bengali" data-language="Bengali"><span class="lang-number">07</span><span class="lang-name">Bengali</span><span class="lang-native">বাংলা</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-punjabi" data-language="Punjabi"><span class="lang-number">08</span><span class="lang-name">Punjabi</span><span class="lang-native">ਪੰਜਾਬੀ</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-english" data-language="English"><span class="lang-number">09</span><span class="lang-name">English</span><span class="lang-native">English</span><span class="card-arrow">↗</span></a>
+        <a class="language-card" href="#lang-other" data-language="Other languages"><span class="lang-number">10</span><span class="lang-name">More languages</span><span class="lang-native">Explore beyond</span><span class="card-arrow">↗</span></a>
+      </div>
+      <p class="empty-search" id="emptySearch" hidden>No matching language found. Try another search.</p>
+    </section>
+
+    <section class="listings-section">
+      <div class="section-heading listing-heading">
+        <div><p class="eyebrow">THE DIRECTORY</p><h2>Browse listings.</h2></div>
+        <p class="section-aside">Only independently reviewed links belong here.<br>Unverified destinations are not published.</p>
+      </div>
+      <div id="listingGroups" class="listing-groups">
+        <section class="listing-group" id="lang-telugu"><div class="group-title"><span class="group-index">01</span><h3>Telugu <small>తెలుగు</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-hindi"><div class="group-title"><span class="group-index">02</span><h3>Hindi <small>हिन्दी</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-tamil"><div class="group-title"><span class="group-index">03</span><h3>Tamil <small>தமிழ்</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-kannada"><div class="group-title"><span class="group-index">04</span><h3>Kannada <small>ಕನ್ನಡ</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-malayalam"><div class="group-title"><span class="group-index">05</span><h3>Malayalam <small>മലയാളം</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-marathi"><div class="group-title"><span class="group-index">06</span><h3>Marathi <small>मराठी</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-bengali"><div class="group-title"><span class="group-index">07</span><h3>Bengali <small>বাংলা</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-punjabi"><div class="group-title"><span class="group-index">08</span><h3>Punjabi <small>ਪੰਜਾਬੀ</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-english"><div class="group-title"><span class="group-index">09</span><h3>English <small>English</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+        <section class="listing-group" id="lang-other"><div class="group-title"><span class="group-index">10</span><h3>Other languages <small>Worldwide</small></h3><span class="group-count">0 LISTINGS</span></div><div class="empty-listing">No verified links have been added yet.</div></section>
+      </div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <p class="eyebrow">WHAT WE ARE</p><h2>A directory.<br><em>Not a video platform.</em></h2>
+      <div class="manifesto-bottom"><p>DesiLinkHub helps adults find independent websites by language. Every destination opens on its own website. We do not store or distribute third-party media.</p><a href="#standards" class="text-link">Read our standards <span>↗</span></a></div>
+    </section>
+
+    <section class="standards-section" id="standards">
+      <div class="section-heading"><div><p class="eyebrow">SAFETY & ACCOUNTABILITY</p><h2>Clear standards.</h2></div><p class="section-aside">A listing is a recommendation to visit<br>another website. We take that seriously.</p></div>
+      <div class="standards-grid">
+        <article><span class="standard-no">01</span><h3>Adults only</h3><p>Intended for adults aged 18+. We do not accept destinations connected to minors or age-ambiguous content.</p></article>
+        <article><span class="standard-no">02</span><h3>Consent matters</h3><p>No links to leaked, stolen, hidden-camera, non-consensual, or exploitative intimate material.</p></article>
+        <article><span class="standard-no">03</span><h3>External websites</h3><p>We do not host or upload videos. External sites operate independently and have their own policies.</p></article>
+        <article><span class="standard-no">04</span><h3>Report a link</h3><p>Tell us about a broken, misleading, unsafe, or unlawful destination so it can be reviewed.</p><a href="mailto:reports@desilinkhub.example?subject=Directory%20link%20report" class="text-link">Report a destination ↗</a></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#"><span class="brand-icon">D</span><span>desi<span class="brand-light">link</span>hub</span></a>
+    <p class="footer-copy">An adults-only directory. Browse thoughtfully.</p>
+    <div class="footer-links"><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:reports@desilinkhub.example">Contact</a></div>
+    <p class="copyright">© <span id="year"></span> DesiLinkHub. All rights reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
