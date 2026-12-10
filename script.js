@@ -14,7 +14,6 @@
   const search = document.getElementById('searchInput');
   const cards = [...document.querySelectorAll('.language-card')];
   const empty = document.getElementById('emptySearch');
-  const status = document.getElementById('statusFilter');
   function filterLanguages() {
     const q = search.value.trim().toLocaleLowerCase();
     let visible = 0;
@@ -27,10 +26,6 @@
     empty.hidden = visible !== 0;
   }
   search.addEventListener('input', filterLanguages);
-  status.addEventListener('change', () => {
-    // Only independently reviewed listings will be rendered here. Until then, no site is listed.
-    document.querySelectorAll('.listing-group').forEach(group => group.hidden = false);
-  });
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
       event.preventDefault(); search.focus();
