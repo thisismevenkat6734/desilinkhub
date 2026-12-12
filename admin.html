@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Directory editor — DesiLinkHub</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-icon">D</span><span>desi<span class="brand-light">link</span>hub</span></a><span class="header-note">LOCAL EDITOR · NOT SECURE ADMIN</span></header>
+<main class="legal-page"><p class="eyebrow">DIRECTORY MANAGEMENT</p><h1>Listing editor.</h1><p>This browser-only editor creates a JSON file for review. It does not publish listings or protect data with authentication. Do not treat this page as a secure admin panel.</p>
+<form id="siteForm"><label>Website title<br><input required maxlength="80" id="title"></label><br><br><label>Destination URL (HTTPS only)<br><input required type="url" id="url" placeholder="https://example.com"></label><br><br><label>Language<br><select id="language"><option>Telugu</option><option>Hindi</option><option>Tamil</option><option>Kannada</option><option>Malayalam</option><option>Marathi</option><option>Bengali</option><option>Punjabi</option><option>English</option><option>Other languages</option></select></label><br><br><label>Short neutral description<br><textarea id="description" maxlength="240" rows="3"></textarea></label><br><br><label><input type="checkbox" id="reviewed" required> I have independently checked that the destination is lawful, adult-only, consensual, legitimate, and not deceptive.</label><br><br><button class="button button-dark" type="submit">Add to review file</button></form>
+<p id="status" role="status"></p><button class="button button-quiet" id="download" type="button">Download JSON</button><p><a href="index.html" class="legal-back">← Return to directory</a></p></main><script>
+(() => {
+ let entries=[];
+ const form=document.getElementById('siteForm'), status=document.getElementById('status');
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const raw=document.getElementById('url').value.trim();
+  let parsed; try{parsed=new URL(raw)}catch{return status.textContent='Enter a valid URL.'}
+  if(parsed.protocol!=='https:' || parsed.username || parsed.password || parsed.hostname==='localhost') return status.textContent='Only public HTTPS destinations are allowed.';
+  const title=document.getElementById('title').value.trim();
+  if(!title || !document.getElementById('reviewed').checked) return;
+  entries.push({id:crypto.randomUUID(),title,url:parsed.href,language:document.getElementById('language').value,description:document.getElementById('description').value.trim(),reviewedAt:new Date().toISOString(),status:'pending-publication'});
+  status.textContent='Added to this browser session. Download the JSON for manual review; nothing has been published.';
+  form.reset();
+ });
+ document.getElementById('download').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify({schemaVersion:1,exportedAt:new Date().toISOString(),sites:entries},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='desilinkhub-review-listings.json';a.click();URL.revokeObjectURL(a.href);
+ });
+})();
+</script></body></html>
